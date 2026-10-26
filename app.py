@@ -9,32 +9,35 @@ class Node:
 class LinkedList:
     def __init__(self):
         self.head = None
+        # why not
+        self.tail = None
 
     def append(self, data):
         """Add a node to the end of the list."""
         new_node = Node(data)
 
+        # check if empty
         if self.head is None:
             self.head = new_node
+            self.tail = new_node
             return
 
-        current = self.head
-        while current.next is not None:
-            current = current.next
-
-        current.next = new_node
-
-        # add prev to the one before
-        new_node.prev = current
+        # add to the end
+        self.tail.next = new_node
+        new_node.prev = self.tail
+        self.tail = new_node
 
     def prepend(self, data):
         """Add a node to the beginning of the list."""
         new_node = Node(data)
 
-        # check if head and then set head prev to new node
-        if self.head is not None:
-            self.head.prev = new_node
+        # check if empty
+        if self.head is None:
+            self.head = new_node
+            self.tail = new_node
+            return
 
+        self.head.prev = new_node
         new_node.next = self.head
         self.head = new_node
 
@@ -47,8 +50,12 @@ class LinkedList:
             self.prepend(data)
             return
 
-        current = self.head
+        # why not
+        if index == self.__len__():
+            self.append(data)
+            return
 
+        current = self.head
         for _ in range(index - 1):
             if current is None:
                 raise IndexError("Index out of range")
@@ -57,8 +64,12 @@ class LinkedList:
         if current is None:
             raise IndexError("Index out of range")
 
+        # changed the next prev to new node, and set prev node next to new node and set new node values
         new_node = Node(data)
+        if current.next:
+            current.next.prev = new_node
         new_node.next = current.next
+        new_node.prev = current
         current.next = new_node
 
     def delete(self, data):
