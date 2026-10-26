@@ -79,6 +79,18 @@ class LinkedList:
 
         if self.head.data == data:
             self.head = self.head.next
+            if self.head:
+                self.head.prev = None
+            else:
+                self.tail = None
+            return True
+
+        if self.tail.data == data:
+            self.tail = self.tail.prev
+            if self.tail:
+                self.tail.next = None
+            else:
+                self.tail = None
             return True
 
         current = self.head
@@ -86,6 +98,7 @@ class LinkedList:
         while current.next is not None:
             if current.next.data == data:
                 current.next = current.next.next
+                current.next.prev = current
                 return True
             current = current.next
 
