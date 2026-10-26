@@ -2,6 +2,7 @@ class Node:
     def __init__(self, data):
         self.data = data
         self.next = None
+        # added prev
         self.prev = None 
 
 
@@ -22,11 +23,18 @@ class LinkedList:
             current = current.next
 
         current.next = new_node
+
+        # add prev to the one before
         new_node.prev = current
 
     def prepend(self, data):
         """Add a node to the beginning of the list."""
         new_node = Node(data)
+
+        # check if head and then set head prev to new node
+        if self.head is not None:
+            self.head.prev = new_node
+
         new_node.next = self.head
         self.head = new_node
 
